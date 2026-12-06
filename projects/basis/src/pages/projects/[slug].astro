@@ -1,0 +1,105 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import Picture from "../../components/Picture.astro";
+import Gallery from "../../components/Gallery.astro";
+import FloorPlan from "../../components/FloorPlan.astro";
+import { mediaHref } from "../../lib/media";
+import Callout from "../../components/Callout.astro";
+import { listProjects } from "../../lib/projects";
+import { visualization } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const projects = await listProjects();
+  return projects.map((project, index) => ({
+    params: { slug: project.id },
+    props: { project, next: projects[(index + 1) % projects.length] },
+  }));
+}
+
+const { project, next } = Astro.props;
+const { id, data } = project;
+---
+
+<Layout
+  title={data.title}
+  description={data.description}
+  image={mediaHref(id, "exterior", 1024)}
+>
+  <section class="shell project-hero">
+    <div>
+      <a href="/projects/" class="text-link"
+        ><span aria-hidden="true">←</span> Все проекты</a
+      >
+      <h1 class="display">{data.titleLines[0]}<br />{data.titleLines[1]}</h1>
+      <p class="meta">{data.landscape} · {data.area} м² · {data.tags}</p>
+    </div>
+    <figure>
+      <Picture
+        project={id}
+        kind="exterior"
+        alt={data.alt.exterior}
+        sizes="(max-width: 760px) calc(100vw - 40px), 56vw"
+        priority
+      />
+      <figcaption class="meta">{visualization}</figcaption>
+    </figure>
+    <p class="intro">{data.description}</p>
+  </section>
+  <section class="shell section project-editorial" aria-label="Концепция дома">
+    <div>
+      <p class="meta">Вымышленная архитектурная концепция</p>
+      <h2 class="section-title">Архитектурная идея</h2>
+      <p class="intro">{data.solution}</p>
+    </div>
+    <dl class="project-facts">
+      <div><dt>Площадь</dt><dd>{data.area} м²</dd></div>
+      <div><dt>Этажность</dt><dd>{data.floors}</dd></div>
+      <div><dt>Окружение</dt><dd>{data.landscape}</dd></div>
+      <div><dt>Основные материалы</dt><dd>{data.material}</dd></div>
+    </dl>
+    <div class="project-chapters">
+      <section><h3>Участок</h3><p>{data.plot}</p></section>
+      <section><h3>Материалы</h3><p>{data.envelope}</p></section>
+      <section><h3>Интерьер</h3><p>{data.interior}</p></section>
+    </div>
+    {
+      data.alt.scheme && (
+        <figure class="project-elevation">
+          <Picture
+            project={id}
+            kind="scheme"
+            alt={data.alt.scheme}
+            sizes="(max-width: 760px) calc(100vw - 40px), 38vw"
+          />
+          <figcaption class="meta">Концептуальная схема фасада</figcaption>
+        </figure>
+      )
+    }
+  </section>
+  <section
+    class="shell section project-plans"
+    aria-label="Концептуальные планировки"
+  >
+    <h2 class="section-title">Планировки</h2>
+    <p class="intro">
+      Схемы зонирования вымышленного дома. Выполнены без масштаба.
+    </p>
+    <div class="floor-plans">
+      {
+        data.plans.map((zones, index) => (
+          <FloorPlan {zones} level={index + 1} single={data.floors === 1} />
+        ))
+      }
+    </div>
+  </section>
+  <Gallery {project} />
+  <div class="shell align-end">
+    <a href={`/projects/${next.id}/`} class="text-link"
+      >Следующий · {next.data.title} <span aria-hidden="true">→</span></a
+    >
+  </div>
+  <Callout
+    title="Обсудим ваш дом?"
+    description="Расскажите о вашем участке и идее."
+  />
+</Layout>

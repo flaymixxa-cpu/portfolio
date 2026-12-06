@@ -1,0 +1,7 @@
+header.site-header > .menu-toggle:not([hidden]),
+.filters[data-filters],
+[data-comparison] .comparison-switch,
+form[data-estimate-form],
+form[data-contact-form] {
+  display: none;
+}

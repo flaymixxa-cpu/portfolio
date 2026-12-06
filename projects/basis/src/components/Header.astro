@@ -1,0 +1,82 @@
+---
+import { navigation } from "../lib/site";
+
+const current = Astro.url.pathname;
+const active = (href: string) =>
+  current === href ||
+  (["/projects/", "/journal/"].includes(href) && current.startsWith(href));
+---
+
+<header class="shell site-header">
+  <a href="/" class="wordmark" aria-label="BASIS — главная"
+    ><img src="/brand/basis.svg" alt="BASIS" width="145" height="32" /></a
+  >
+  <nav class="desktop-nav" aria-label="Основная навигация">
+    {
+      navigation.map(({ href, label }) => (
+        <a
+          {href}
+          aria-current={
+            active(href) ? (current === href ? "page" : "location") : undefined
+          }
+        >
+          {label}
+        </a>
+      ))
+    }
+    <a
+      class="button"
+      href="/contacts/"
+      aria-current={current === "/contacts/" ? "page" : undefined}
+      >Обсудить проект</a
+    >
+  </nav>
+  <button
+    type="button"
+    class="menu-toggle"
+    data-menu-open
+    aria-controls="mobile-menu"
+    aria-expanded="false">Меню</button
+  >
+  <noscript
+    ><a class="mobile-fallback" href="#site-footer">Разделы сайта</a></noscript
+  >
+</header>
+<dialog class="mobile-menu" id="mobile-menu" aria-label="Навигация по сайту">
+  <div class="shell menu-sheet">
+    <div class="menu-header">
+      <a href="/" class="wordmark" aria-label="BASIS — главная"
+        ><img src="/brand/basis.svg" alt="BASIS" width="145" height="32" /></a
+      >
+      <button type="button" class="menu-toggle" data-menu-close autofocus
+        >Закрыть</button
+      >
+    </div>
+    <nav aria-label="Мобильная навигация">
+      {
+        [
+          ...navigation,
+          { href: "/faq/", label: "Частые вопросы" },
+          { href: "/contacts/", label: "Контакты" },
+        ].map(({ href, label }) => (
+          <a
+            {href}
+            aria-current={
+              active(href)
+                ? current === href
+                  ? "page"
+                  : "location"
+                : undefined
+            }
+          >
+            {label}
+          </a>
+        ))
+      }
+    </nav>
+    <a class="button" href="/contacts/">Обсудить проект</a>
+  </div>
+</dialog>
+<script>
+  import "../scripts/menu";
+</script>

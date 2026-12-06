@@ -1,0 +1,74 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  zones: CollectionEntry<"projects">["data"]["plans"][number];
+  level: number;
+  single: boolean;
+}
+
+const { zones, level, single } = Astro.props;
+const label = single ? "Единственный этаж" : `Уровень ${level}`;
+---
+
+<figure class="floor-plan">
+  <svg
+    viewBox="-20 -25 565 200"
+    role="img"
+    aria-label={`Схема зонирования: ${label.toLowerCase()}`}
+  >
+    <defs>
+      <pattern
+        id={`floor-hatch-${level}`}
+        width="8"
+        height="8"
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(45)"
+      >
+        <path d="M0 0v8" stroke="currentColor" stroke-width="1" opacity=".3"
+        ></path>
+      </pattern>
+    </defs>
+    <path
+      d="M0 158h525m-525-6v12m525-12v12"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1"
+      opacity=".5"></path>
+    {
+      zones.map(({ bounds: [x, y, width, height], outdoor }, index) => (
+        <g>
+          <rect
+            {x}
+            {y}
+            {width}
+            {height}
+            fill={
+              outdoor
+                ? `url(#floor-hatch-${level})`
+                : index % 2
+                  ? "var(--wash)"
+                  : "var(--paper)"
+            }
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <text
+            x={x + width / 2}
+            y={y + height / 2}
+            dominant-baseline="central"
+            text-anchor="middle"
+            fill="currentColor"
+            font-size="21"
+          >
+            {index + 1}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+  <figcaption>
+    <h3>{label}</h3>
+    <ol>{zones.map(({ label: room }) => <li>{room}</li>)}</ol>
+  </figcaption>
+</figure>

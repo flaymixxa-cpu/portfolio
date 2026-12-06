@@ -1,0 +1,28 @@
+---
+import { navigation } from "../lib/site";
+---
+
+<footer class="shell site-footer" id="site-footer">
+  <div class="footer-main">
+    <div>
+      <a href="/" class="wordmark" aria-label="BASIS — главная"
+        ><img src="/brand/basis.svg" alt="BASIS" width="145" height="32" /></a
+      >
+      <p>Архитектура и строительство<br />загородных домов</p>
+    </div>
+    <nav aria-label="Разделы сайта">
+      {
+        [
+          ...navigation,
+          { href: "/faq/", label: "Частые вопросы" },
+          { href: "/contacts/", label: "Контакты" },
+        ].map(({ href, label }) => (
+          <a class="text-link" {href}>
+            {label} <span aria-hidden="true">→</span>
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+  <p class="meta footer-meta">BASIS · демонстрационный проект</p>
+</footer>

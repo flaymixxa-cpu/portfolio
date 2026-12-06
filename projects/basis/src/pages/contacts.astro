@@ -1,0 +1,113 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PageIntro from "../components/PageIntro.astro";
+---
+
+<Layout
+  title="Контакты и заявка"
+  description="Демонстрационная форма BASIS для первого обсуждения участка и будущего загородного дома."
+>
+  <PageIntro
+    label="Контакты"
+    title="Обсудить проект."
+    description="Расскажите о месте, будущем доме и том, с чего хотите начать."
+  />
+  <div class="shell contact-grid">
+    <section class="contact-note">
+      <h2>Что подготовить</h2>
+      <p class="intro">
+        Достаточно описать участок и пожелания. Площадь и сроки можно обсудить
+        позднее.
+      </p>
+      <a href="/calculator/" class="text-link"
+        >К калькулятору <span aria-hidden="true">→</span></a
+      >
+    </section>
+    <section class="contact-form-area" aria-label="Демонстрационная форма">
+      <noscript
+        ><p class="secondary">
+          Для демонстрационной заявки включите JavaScript.
+        </p></noscript
+      >
+      <form class="field-stack" data-contact-form novalidate autocomplete="off">
+        <p id="demo-notice" class="demo-notice secondary">
+          Демонстрационный режим. Используйте вымышленные данные и адрес вроде
+          anna@example.org. Форма работает на устройстве.
+        </p>
+        <div class="field">
+          <label for="demo-name">Имя</label>
+          <input
+            id="demo-name"
+            type="text"
+            placeholder="Например, Анна"
+            autocomplete="off"
+            required
+            minlength="2"
+            maxlength="60"
+            aria-describedby="demo-name-error"
+          />
+          <span
+            class="field-error"
+            id="demo-name-error"
+            data-field-error="demo-name"></span>
+        </div>
+        <div class="field">
+          <label for="demo-email">Электронная почта</label>
+          <input
+            id="demo-email"
+            type="email"
+            placeholder="anna@example.org"
+            autocomplete="off"
+            required
+            maxlength="120"
+            aria-describedby="demo-notice demo-email-error"
+          />
+          <span
+            class="field-error"
+            id="demo-email-error"
+            data-field-error="demo-email"></span>
+        </div>
+        <label class="field"
+          >Регион или населённый пункт
+          <input
+            type="text"
+            placeholder="Например, Подмосковье"
+            autocomplete="off"
+            maxlength="120"
+          />
+        </label>
+        <label class="field"
+          >Коротко о проекте
+          <textarea
+            id="project-brief"
+            rows="5"
+            maxlength="800"
+            placeholder="Участок, примерная площадь или идея дома"></textarea>
+        </label>
+        <p class="field-error" role="alert" data-contact-error></p>
+        <button type="submit" class="button" data-contact-submit disabled
+          >Отправить демо</button
+        >
+      </form>
+      <div class="form-feedback" data-contact-review hidden>
+        <h2 tabindex="-1">Данные прошли проверку.</h2>
+        <p>Подтвердите тестовую заявку для завершения демонстрации.</p>
+        <div class="action-row">
+          <button type="button" class="button" data-contact-confirm
+            >Завершить демо</button
+          ><button type="button" class="text-link" data-contact-edit
+            >Вернуться к полям</button
+          >
+        </div>
+      </div>
+      <div class="form-feedback" data-contact-success hidden>
+        <h2 tabindex="-1">Демонстрация завершена.</h2>
+        <p>Тестовая заявка прошла проверку. Введённые данные очищены.</p>
+        <a href="/projects/" class="button outline">Все проекты</a>
+      </div>
+    </section>
+  </div>
+</Layout>
+<script>
+  import "../scripts/contact";
+</script>

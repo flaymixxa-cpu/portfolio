@@ -1,0 +1,55 @@
+---
+import { render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import Picture from "../../components/Picture.astro";
+import { listArticles } from "../../lib/journal";
+import { mediaHref } from "../../lib/media";
+import { visualization } from "../../lib/site";
+
+export async function getStaticPaths() {
+  const articles = await listArticles();
+  return articles.map((article, index) => ({
+    params: { slug: article.id },
+    props: { article, next: articles[(index + 1) % articles.length] },
+  }));
+}
+
+const { article, next } = Astro.props;
+const { data } = article;
+const { Content } = await render(article);
+---
+
+<Layout
+  title={data.title}
+  description={data.description}
+  image={mediaHref(data.coverProject, data.coverKind)}
+  kind="article"
+>
+  <article class="shell journal-article">
+    <header>
+      <a class="text-link" href="/journal/"
+        ><span aria-hidden="true">←</span> Все статьи</a
+      >
+      <p class="meta">{data.category} · Журнал BASIS</p>
+      <h1 class="display">{data.title}</h1>
+      <p class="intro">{data.description}</p>
+    </header>
+    <figure>
+      <Picture
+        project={data.coverProject}
+        kind={data.coverKind}
+        alt={data.coverAlt}
+        sizes="(max-width: 760px) calc(100vw - 40px), 82vw"
+        priority
+      />
+      <figcaption class="meta">{visualization}</figcaption>
+    </figure>
+    <div class="article-prose"><Content /></div>
+  </article>
+  <div class="shell section related-reading">
+    <p class="meta">Следующая статья</p>
+    <a class="text-link" href={`/journal/${next.id}/`}
+      >{next.data.title} <span aria-hidden="true">→</span></a
+    >
+  </div>
+</Layout>

@@ -1,0 +1,237 @@
+@font-face {
+  font-family: "Golos Text";
+  src: url("/fonts/golos-text-cyrillic.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Golos Text";
+  src: url("/fonts/golos-text-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-cyrillic.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/ibm-plex-mono-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --paper: #f4f2ed;
+  --ink: #1b211f;
+  --accent: #45584c;
+  --accent-hover: #35493d;
+  --muted: #525e55;
+  --wash: #e6eae2;
+  --white: #fff;
+  --border: #c9cec5;
+  --field-border: #7d887e;
+  --error: #8f372f;
+  --error-bg: #faefeb;
+  --dark: #25312b;
+  --focus: #2f604b;
+  --gutter: clamp(32px, 4.444vw, 80px);
+  --shell: 1600px;
+  --column-gap: 24px;
+  --section-gap: clamp(64px, 5.55vw, 96px);
+  --motion-fast: 140ms;
+  --motion-medium: 220ms;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  color-scheme: light;
+  font-family: "Golos Text", Arial, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 100%;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.48;
+}
+
+h1,
+h2,
+h3,
+p,
+figure,
+ul,
+ol {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.049em;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: clamp(2rem, 3.34vw, 3rem);
+  line-height: 1.045;
+  letter-spacing: -0.033em;
+  font-weight: 600;
+}
+
+h3 {
+  font-size: clamp(1.42rem, 2.01vw, 1.8125rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+picture {
+  display: block;
+  min-width: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+::selection {
+  color: var(--white);
+  background: var(--accent);
+}
+
+.shell {
+  width: min(calc(100% - var(--gutter) * 2), var(--shell));
+  margin-inline: auto;
+}
+
+.display {
+  font-size: clamp(3.2rem, 6.67vw, 6rem);
+  line-height: 0.96;
+  letter-spacing: -0.052em;
+}
+
+.intro {
+  color: var(--muted);
+  font-size: clamp(1.03rem, 1.53vw, 1.375rem);
+  line-height: 1.41;
+}
+
+.meta {
+  color: var(--muted);
+  font: 400 0.8125rem/1.45 var(--mono);
+  letter-spacing: 0.01em;
+}
+
+.secondary {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 3;
+  inset: 0.4rem auto auto 0.4rem;
+  transform: translateY(-170%);
+  background: var(--paper);
+  padding: 0.8rem 1rem;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (width <= 760px) {
+  :root {
+    --gutter: 20px;
+    --section-gap: 56px;
+    --column-gap: 16px;
+  }
+
+  body {
+    font-size: 1rem;
+    line-height: 1.46;
+  }
+
+  h1,
+  .display {
+    font-size: clamp(2.14rem, 11vw, 2.75rem);
+    line-height: 1.025;
+    letter-spacing: -0.04em;
+  }
+
+  h2 {
+    font-size: clamp(1.85rem, 8.44vw, 2.0625rem);
+    line-height: 1.08;
+    letter-spacing: -0.033em;
+  }
+
+  .meta {
+    font-size: 0.875rem;
+    line-height: 1.42;
+  }
+}

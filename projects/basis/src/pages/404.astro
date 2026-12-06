@@ -1,0 +1,35 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Picture from "../components/Picture.astro";
+---
+
+<Layout
+  notFound
+  title="Страница не найдена"
+  description="Страница BASIS не найдена. Вернитесь на главную или посмотрите каталог архитектурных проектов."
+>
+  <section class="shell missing split">
+    <div>
+      <p class="meta">Ошибка 404</p>
+      <h1 class="display">Страница<br />не найдена.</h1>
+      <p class="intro">Возможно, адрес изменился.</p>
+      <div class="missing-links">
+        <a class="button" href="/">На главную</a><a
+          class="text-link"
+          href="/projects/"
+          >Смотреть проекты <span aria-hidden="true">→</span></a
+        >
+      </div>
+    </div>
+    <figure>
+      <Picture
+        project="edge"
+        kind="scheme"
+        alt="Концептуальный фасад дома у опушки"
+        sizes="(max-width: 760px) calc(100vw - 40px), 53vw"
+        priority
+      />
+      <figcaption class="meta">Концептуальная схема · Дом у опушки</figcaption>
+    </figure>
+  </section>
+</Layout>

@@ -1,0 +1,19 @@
+---
+import type { CollectionEntry } from "astro:content";
+import ProjectCard from "./ProjectCard.astro";
+
+interface Props {
+  projects: CollectionEntry<"projects">[];
+  prioritizeFirst?: boolean;
+}
+
+const { projects, prioritizeFirst = false } = Astro.props;
+---
+
+<ul class="project-grid">
+  {
+    projects.map((project, index) => (
+      <ProjectCard {project} priority={prioritizeFirst && index === 0} />
+    ))
+  }
+</ul>

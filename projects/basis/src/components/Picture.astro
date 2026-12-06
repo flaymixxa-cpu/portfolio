@@ -1,0 +1,43 @@
+---
+import { mediaHref, mediaSource } from "../lib/media";
+import type { MediaKind } from "../lib/site";
+
+interface Props {
+  project: string;
+  kind: MediaKind;
+  alt: string;
+  sizes: string;
+  priority?: boolean;
+  ariaHidden?: boolean;
+  class?: string;
+}
+
+const {
+  project,
+  kind,
+  alt,
+  sizes,
+  priority = false,
+  ariaHidden,
+  class: className,
+} = Astro.props;
+const { width, height, variants } = mediaSource(project, kind);
+const path = `/media/${project}-${kind}`;
+const srcset = (extension: string) =>
+  variants.map((width) => `${path}-${width}.${extension} ${width}w`).join(", ");
+---
+
+<picture class={className} aria-hidden={ariaHidden}>
+  <source type="image/avif" srcset={srcset("avif")} sizes={sizes} />
+  <img
+    src={mediaHref(project, kind, 720)}
+    srcset={srcset("webp")}
+    {sizes}
+    {alt}
+    {width}
+    {height}
+    loading={priority ? "eager" : "lazy"}
+    fetchpriority={priority ? "high" : "auto"}
+    decoding={priority ? "auto" : "async"}
+  />
+</picture>

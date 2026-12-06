@@ -1,0 +1,45 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import PageIntro from "../../components/PageIntro.astro";
+import Picture from "../../components/Picture.astro";
+import { listArticles } from "../../lib/journal";
+import { visualization } from "../../lib/site";
+
+const articles = await listArticles();
+---
+
+<Layout
+  title="Архитектурный журнал"
+  description="Заметки BASIS об участке, рельефе, фасадах, остеклении, бюджете и проектировании загородного дома."
+>
+  <PageIntro
+    label="Редакция BASIS"
+    title="Журнал."
+    description="Что проверить на участке, о чём спросить архитектора и какие решения стоит принять до стройки."
+  />
+  <section class="shell journal-index" aria-label="Статьи">
+    <ul class="journal-grid">
+      {
+        articles.map(({ id, data }, index) => (
+          <li>
+            <article>
+              <a class="journal-card" href={`/journal/${id}/`}>
+                <Picture
+                  project={data.coverProject}
+                  kind={data.coverKind}
+                  priority={index === 0}
+                  alt={data.coverAlt}
+                  sizes="(max-width: 760px) calc(100vw - 40px), 46vw"
+                />
+                <span class="meta">{data.category}</span>
+                <h2>{data.title}</h2>
+                <p>{data.description}</p>
+              </a>
+            </article>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="meta">{visualization} · Изображения в журнале</p>
+  </section>
+</Layout>

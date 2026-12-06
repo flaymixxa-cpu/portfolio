@@ -1,0 +1,135 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Picture from "../components/Picture.astro";
+import ProjectList from "../components/ProjectList.astro";
+import { listProjects } from "../lib/projects";
+import { visualization } from "../lib/site";
+
+const projects = await listProjects();
+---
+
+<Layout
+  title="Архитектура и строительство загородных домов"
+  description="BASIS проектирует и строит загородные дома одной командой. Посмотрите восемь архитектурных концепций и узнайте, как проходит работа от участка до сдачи."
+>
+  <section class="shell home-hero">
+    <div class="home-copy">
+      <p class="meta">Архитектурно-строительное бюро</p>
+      <h1 class="display">От&nbsp;чертежа<br />до дома.</h1>
+      <p class="intro">Проектируем и строим загородные дома одной командой.</p>
+      <a href="/approach/" class="button outline">Как мы работаем</a>
+    </div>
+    <figure class="home-photo">
+      <Picture
+        project="slope"
+        kind="exterior"
+        alt="Бетонная рама дома на луговом склоне"
+        sizes="(max-width: 760px) calc(100vw - 40px), 56vw"
+        priority
+      />
+      <figcaption class="caption-row">
+        <span class="meta">Дом на склоне · {visualization}</span>
+        <a class="text-link" href="/projects/slope/"
+          >Смотреть проект <span aria-hidden="true">→</span></a
+        >
+      </figcaption>
+    </figure>
+    <figure class="home-sketch">
+      <Picture
+        project="slope"
+        kind="scheme"
+        alt="Концептуальная схема фасада дома на склоне"
+        sizes="(max-width: 760px) 280px, 250px"
+      />
+      <figcaption class="meta">Концептуальная схема фасада</figcaption>
+    </figure>
+  </section>
+  <section class="shell section home-process">
+    <h2 class="section-title">Как устроена работа</h2>
+    <ol class="mini-stages">
+      {
+        [
+          ["Участок", "Изучаем рельеф, свет и подходы."],
+          ["Проект", "Связываем планы, фасады и материалы."],
+          ["Стройка", "Ведём работы по согласованному проекту."],
+        ].map(([title, detail], index) => (
+          <li>
+            <>
+              <span class="meta">0{index + 1}</span>
+              <div>
+                <>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                </>
+              </div>
+            </>
+          </li>
+        ))
+      }
+    </ol>
+    <a class="text-link" href="/approach/"
+      >Все этапы <span aria-hidden="true">→</span></a
+    >
+  </section>
+  <section class="shell section featured">
+    <h2 class="section-title">Избранные проекты</h2>
+    <ProjectList projects={projects.slice(0, 3)} />
+    <div class="align-end">
+      <a class="text-link" href="/projects/"
+        >Все проекты <span aria-hidden="true">→</span></a
+      >
+    </div>
+  </section>
+  <section class="dark-feature">
+    <div class="dark-content">
+      <p class="meta">Дом у воды</p>
+      <h2>Материалы<br />вблизи.</h2>
+      <p class="intro">Тёмная лиственница и сланец в вечернем свете.</p>
+      <a class="text-link" href="/projects/water/"
+        >Смотреть проект <span aria-hidden="true">→</span></a
+      >
+      <p class="meta">{visualization}</p>
+    </div>
+    <Picture
+      project="water"
+      kind="detail"
+      alt="Тёмная лиственница и сланец рядом с освещённым окном"
+      sizes="(max-width: 760px) 100vw, 58vw"
+    />
+  </section>
+  <section class="shell section editorial-promo">
+    <div>
+      <p class="meta">Журнал BASIS</p><h2 class="section-title">
+        С чего начинается дом
+      </h2>
+    </div>
+    <div>
+      <p class="intro">
+        Как выбрать участок, сравнить материалы и подготовиться к
+        проектированию.
+      </p><a class="text-link" href="/journal/"
+        >Читать журнал <span aria-hidden="true">→</span></a
+      >
+    </div>
+  </section>
+  <section class="shell section closing">
+    <div>
+      <p class="meta">Первый разговор</p>
+      <h2>Обсудим ваш<br />будущий дом.</h2>
+      <p class="intro">
+        Расскажите об участке и о том, как вы хотите в нём жить. Начнём с места
+        и ваших планов.
+      </p>
+      <a href="/contacts/" class="button">Обсудить проект</a>
+    </div>
+    <figure>
+      <Picture
+        project="edge"
+        kind="scheme"
+        alt="Концептуальная схема дома у берёзовой опушки"
+        sizes="(max-width: 760px) calc(100vw - 40px), 46vw"
+      />
+      <figcaption class="meta">Дом у опушки · Концептуальная схема</figcaption>
+    </figure>
+  </section>
+</Layout>

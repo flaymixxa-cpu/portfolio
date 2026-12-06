@@ -1,0 +1,18 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Обсудим ваш участок?",
+  description = "Начнём с места, задач семьи и следующего шага.",
+} = Astro.props;
+---
+
+<section class="shell section">
+  <div class="callout">
+    <div><h2>{title}</h2><p>{description}</p></div>
+    <a href="/contacts/" class="button">Обсудить проект</a>
+  </div>
+</section>

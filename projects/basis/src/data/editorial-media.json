@@ -1,0 +1,197 @@
+{
+  "courtyard-exterior": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [360, 480, 768, 1024, 1536]
+  },
+  "courtyard-interior": {
+    "width": 595,
+    "height": 430,
+    "variants": [360, 480, 595]
+  },
+  "courtyard-detail": {
+    "width": 594,
+    "height": 431,
+    "variants": [360, 480, 594]
+  },
+  "courtyard-entry": {
+    "width": 595,
+    "height": 431,
+    "variants": [360, 480, 595]
+  },
+  "courtyard-garden": {
+    "width": 594,
+    "height": 430,
+    "variants": [360, 480, 594]
+  },
+  "courtyard-study": {
+    "width": 595,
+    "height": 430,
+    "variants": [360, 480, 595]
+  },
+  "dunes-exterior": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [360, 480, 768, 1024, 1536]
+  },
+  "dunes-interior": {
+    "width": 593,
+    "height": 431,
+    "variants": [360, 480, 593]
+  },
+  "dunes-detail": {
+    "width": 594,
+    "height": 432,
+    "variants": [360, 480, 594]
+  },
+  "dunes-entry": {
+    "width": 593,
+    "height": 432,
+    "variants": [360, 480, 593]
+  },
+  "dunes-garden": {
+    "width": 594,
+    "height": 431,
+    "variants": [360, 480, 594]
+  },
+  "dunes-study": {
+    "width": 593,
+    "height": 431,
+    "variants": [360, 480, 593]
+  },
+  "orchard-exterior": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [360, 480, 768, 1024, 1536]
+  },
+  "orchard-interior": {
+    "width": 506,
+    "height": 506,
+    "variants": [360, 506]
+  },
+  "orchard-detail": {
+    "width": 506,
+    "height": 506,
+    "variants": [360, 506]
+  },
+  "orchard-entry": {
+    "width": 506,
+    "height": 506,
+    "variants": [360, 506]
+  },
+  "orchard-garden": {
+    "width": 506,
+    "height": 506,
+    "variants": [360, 506]
+  },
+  "orchard-study": {
+    "width": 506,
+    "height": 506,
+    "variants": [360, 506]
+  },
+  "ravine-exterior": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [360, 480, 768, 1024, 1536]
+  },
+  "ravine-interior": {
+    "width": 593,
+    "height": 431,
+    "variants": [360, 480, 593]
+  },
+  "ravine-detail": {
+    "width": 594,
+    "height": 432,
+    "variants": [360, 480, 594]
+  },
+  "ravine-entry": {
+    "width": 593,
+    "height": 432,
+    "variants": [360, 480, 593]
+  },
+  "ravine-garden": {
+    "width": 594,
+    "height": 431,
+    "variants": [360, 480, 594]
+  },
+  "ravine-study": {
+    "width": 593,
+    "height": 431,
+    "variants": [360, 480, 593]
+  },
+  "meadow-exterior": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [360, 480, 768, 1024, 1536]
+  },
+  "meadow-interior": {
+    "width": 617,
+    "height": 414,
+    "variants": [360, 480, 617]
+  },
+  "meadow-detail": {
+    "width": 618,
+    "height": 415,
+    "variants": [360, 480, 618]
+  },
+  "meadow-entry": {
+    "width": 617,
+    "height": 415,
+    "variants": [360, 480, 617]
+  },
+  "meadow-garden": {
+    "width": 618,
+    "height": 414,
+    "variants": [360, 480, 618]
+  },
+  "meadow-study": {
+    "width": 617,
+    "height": 414,
+    "variants": [360, 480, 617]
+  },
+  "edge-entry": {
+    "width": 762,
+    "height": 506,
+    "variants": [360, 480, 762]
+  },
+  "edge-garden": {
+    "width": 762,
+    "height": 506,
+    "variants": [360, 480, 762]
+  },
+  "edge-study": {
+    "width": 762,
+    "height": 506,
+    "variants": [360, 480, 762]
+  },
+  "slope-entry": {
+    "width": 762,
+    "height": 506,
+    "variants": [360, 480, 762]
+  },
+  "slope-garden": {
+    "width": 762,
+    "height": 506,
+    "variants": [360, 480, 762]
+  },
+  "slope-study": {
+    "width": 762,
+    "height": 506,
+    "variants": [360, 480, 762]
+  },
+  "water-entry": {
+    "width": 762,
+    "height": 506,
+    "variants": [360, 480, 762]
+  },
+  "water-garden": {
+    "width": 762,
+    "height": 506,
+    "variants": [360, 480, 762]
+  },
+  "water-study": {
+    "width": 762,
+    "height": 506,
+    "variants": [360, 480, 762]
+  }
+}

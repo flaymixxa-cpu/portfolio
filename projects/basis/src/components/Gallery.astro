@@ -1,0 +1,95 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { mediaKinds, mediaLabels, visualization } from "../lib/site";
+import { mediaHref } from "../lib/media";
+import Picture from "./Picture.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+}
+const { project } = Astro.props;
+const { id, data } = project;
+const frames = mediaKinds.flatMap((kind) => {
+  const alt = data.alt[kind];
+  return alt ? [{ kind, alt }] : [];
+});
+const thumbnails = frames.filter(({ kind }) => kind !== "scheme");
+---
+
+<section class="shell section gallery" id="gallery" data-gallery>
+  <div class="gallery-heading">
+    <h2 class="section-title">Галерея</h2><p class="meta">{visualization}</p>
+  </div>
+  <div class="gallery-grid">
+    {
+      thumbnails.map(({ kind, alt }) => (
+        <figure>
+          <a
+            class="gallery-thumb"
+            href={mediaHref(id, kind)}
+            data-gallery-open={kind}
+            aria-label={`Открыть кадр: ${mediaLabels[kind]}`}
+          >
+            <Picture
+              project={id}
+              {kind}
+              {alt}
+              sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1024px) 46vw, 30vw"
+            />
+          </a>
+          <figcaption class="meta">
+            {kind === "detail" ? data.material : mediaLabels[kind]}
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+  <a
+    class="text-link"
+    href={mediaHref(id, "exterior")}
+    data-gallery-open="exterior"
+    >Открыть галерею <span aria-hidden="true">→</span></a
+  >
+  <dialog class="gallery-dialog" aria-label={`Галерея: ${data.title}`}>
+    <div class="gallery-bar">
+      <h2>{data.title}</h2>
+      <button class="text-link" type="button" data-gallery-close autofocus
+        >Закрыть <span aria-hidden="true">×</span></button
+      >
+    </div>
+    <div class="gallery-image" data-gallery-image></div>
+    <div class="gallery-error" data-gallery-error hidden>
+      <p>Кадр временно недоступен.</p>
+      <button class="text-link" type="button" data-gallery-retry
+        >Повторить</button
+      >
+    </div>
+    <div class="gallery-caption">
+      <p class="meta" role="status" data-gallery-caption></p>
+      <div class="gallery-controls">
+        <button class="text-link" type="button" data-gallery-previous
+          ><span aria-hidden="true">←</span> Назад</button
+        >
+        <button class="text-link" type="button" data-gallery-next
+          >Вперёд <span aria-hidden="true">→</span></button
+        >
+      </div>
+      <p class="meta">{visualization}</p>
+    </div>
+  </dialog>
+  {
+    frames.map(({ kind, alt }) => (
+      <template data-gallery-frame={kind} data-label={mediaLabels[kind]}>
+        <Picture
+          project={id}
+          {kind}
+          {alt}
+          sizes="(max-width: 760px) calc(100vw - 40px), min(90vw, 1184px)"
+        />
+      </template>
+    ))
+  }
+</section>
+<script>
+  import "../scripts/gallery";
+</script>

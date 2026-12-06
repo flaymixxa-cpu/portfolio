@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { visualization } from "../lib/site";
+import Picture from "./Picture.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  priority?: boolean;
+}
+
+const { project, priority } = Astro.props;
+const { id, data } = project;
+---
+
+<li
+  class="project-card"
+  data-project
+  data-site={data.site}
+  data-area={data.area}
+  data-floors={data.floors}
+>
+  <a href={`/projects/${id}/`}>
+    <Picture
+      project={id}
+      kind="exterior"
+      {priority}
+      alt={data.alt.exterior}
+      sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1000px) 46vw, 29vw"
+    />
+    <h3>{data.title}</h3>
+    <p class="meta">
+      {data.landscape} · {data.area} м² · {data.floors}
+      {data.floors === 1 ? "этаж" : "этажа"}
+    </p>
+    <span class="sr-only">. {visualization}.</span>
+  </a>
+</li>
