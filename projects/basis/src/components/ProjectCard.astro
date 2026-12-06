@@ -29,8 +29,9 @@ const { id, data } = project;
     />
     <h3>{data.title}</h3>
     <p class="meta">
-      {data.landscape} · {data.area} м² · {data.floors}
-      {data.floors === 1 ? "этаж" : "этажа"}
+      {
+        `${data.landscape} · ${data.area} м² · ${data.floors} ${data.floors === 1 ? "этаж" : "этажа"}`
+      }
     </p>
     <span class="sr-only">. {visualization}.</span>
   </a>

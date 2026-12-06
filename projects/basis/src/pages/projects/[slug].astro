@@ -55,11 +55,15 @@ const { id, data } = project;
       <div><dt>Площадь</dt><dd>{data.area} м²</dd></div>
       <div><dt>Этажность</dt><dd>{data.floors}</dd></div>
       <div><dt>Окружение</dt><dd>{data.landscape}</dd></div>
-      <div><dt>Основные материалы</dt><dd>{data.material}</dd></div>
+      <div><dt>Спецификация отделки</dt><dd>{data.material}</dd></div>
     </dl>
     <div class="project-chapters">
       <section><h3>Участок</h3><p>{data.plot}</p></section>
-      <section><h3>Материалы</h3><p>{data.envelope}</p></section>
+      <section>
+        <h3>Материалы</h3><p>{data.envelope}</p><p class="meta">
+          Материалы подобраны для вымышленной концепции.
+        </p>
+      </section>
       <section><h3>Интерьер</h3><p>{data.interior}</p></section>
     </div>
     {

@@ -37,9 +37,7 @@ const thumbnails = frames.filter(({ kind }) => kind !== "scheme");
               sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1024px) 46vw, 30vw"
             />
           </a>
-          <figcaption class="meta">
-            {kind === "detail" ? data.material : mediaLabels[kind]}
-          </figcaption>
+          <figcaption class="meta">{alt}</figcaption>
         </figure>
       ))
     }

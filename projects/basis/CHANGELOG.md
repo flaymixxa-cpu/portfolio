@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 1.2.1 — 2026-12-07
+
+- Clarified architectural briefs and concept material specifications.
+- Corrected catalogue typography and separated visual captions from material specifications.
+- Refreshed portfolio screenshots and documentation.
+
 ## 1.2.0 — 2026-12-07
 
 - Expanded the catalogue to eight fictional houses, with individual architectural briefs, floor zoning plans and six renderings per project.

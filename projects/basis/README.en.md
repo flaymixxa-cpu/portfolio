@@ -1,6 +1,6 @@
 # BASIS — The Precise Line
 
-[Русский](README.md) · **[Open the live site](https://basis-studio.pages.dev/)** · [Source](src/) · [Tests](tests/) · [Releases and downloads](https://github.com/flaymixxa-cpu/portfolio/releases)
+[Русский](README.md) · **[Open the live site](https://basis-studio.pages.dev/)** · [Source](src/) · [Tests](tests/) · [Releases and downloads](https://github.com/flaymixxa-cpu/portfolio/releases/tag/basis-v1.2.1)
 
 BASIS is a portfolio site for a fictional architecture and construction studio. AI tools contributed to development and architectural imagery. House plans are conceptual. The cost estimator and enquiry form demonstrate a workflow and the form transmits no data.
 
@@ -22,3 +22,5 @@ The chosen direction pairs architectural drawings with renderings so visitors ca
 The site uses Astro, strict TypeScript and content collections. Run `npm ci` and `npm start` from `projects/basis` on Node.js 22.23.5. `npm run build` generates `dist/`.
 
 [Architecture](docs/architecture.md) · [QA report](docs/editorial-qa.md) · [Deploy](docs/deploy.md) · [Version history](CHANGELOG.md)
+
+Version 1.2.1 refines the finish specifications for all eight houses and refreshes the presentation screenshots. [Example project and finishes](docs/showcase/basis-materials.webp).
